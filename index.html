@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Audi Connect Dashboard · Community Edition</title>
+<meta name="description" content="Ein zweisprachiger Dashboard-Generator für Home Assistant. Create a custom Home Assistant dashboard for your electric vehicle.">
+<meta name="theme-color" content="#090e16">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23090e16'/%3E%3Cpath fill='%237dedce' d='M4 23l8-15h5L9 23zm10 0l8-15h5l-8 15z'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--bg:#090e16;--ink:#f4f7fc;--sub:#b1bfd0;--mint:#83efd1;--line:#ffffff20}
+body{margin:0;font:16px/1.6 "Segoe UI",system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+.wrap{width:min(1160px,90%);margin:auto}
+a{color:inherit;text-decoration:none}
+button{color:inherit;font:inherit;cursor:pointer}
+a:hover,.textlink:hover{color:var(--mint)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--mint);outline-offset:5px}
+.flex,nav,.brand,.links,.actions,.btn,.switch,.meta{display:flex;align-items:center}
+.flex,nav{justify-content:space-between}
+header{border-bottom:1px solid var(--line);background:#090e16}
+nav{min-height:80px;gap:24px}
+.brand{font-size:18px;font-weight:650;gap:12px;letter-spacing:-.6px}
+.mark{width:37px;height:26px;fill:var(--mint)}
+.links,.actions{gap:26px}
+.links,.meta,footer{font-size:14px;color:var(--sub)}
+.switch{background:#151e2b;border:1px solid var(--line);border-radius:24px;padding:3px}
+.switch button{border:0;background:transparent;padding:6px 13px;border-radius:20px;font-size:13px;font-weight:650}
+.switch [aria-pressed=true]{color:#091d1a;background:var(--mint)}
+.hero{background:radial-gradient(ellipse 52% 72% at 79% 49%,#24476f 0,#122640 43%,transparent 90%),linear-gradient(110deg,#090e16,#0b1421);overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1fr 1fr;align-items:center;min-height:570px;padding:72px 0}
+.intro{position:relative;z-index:1}
+.eyebrow{display:flex;gap:12px;align-items:center;color:var(--mint);text-transform:uppercase;font-size:12px;font-weight:650;letter-spacing:2px}
+.eyebrow:before{content:"";width:28px;height:2px;background:currentColor}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(44px,5.55vw,76px);line-height:1.04;font-weight:600;letter-spacing:-.058em;margin:23px 0}
+h1 span{display:block;color:#b8cce4;font-weight:350}
+.intro p{color:#c6d1de;font-size:clamp(16px,1.35vw,19px);max-width:480px}
+.actions{margin-top:30px;gap:12px;flex-wrap:wrap}
+.btn{padding:14px 20px;gap:12px;justify-content:center;line-height:1.35;border:1px solid #71849a77;border-radius:10px;font-weight:600;background:#ffffff06}
+.btn:hover{border-color:var(--mint)}
+.primary{background:var(--mint);color:#08261f;border-color:transparent}
+.primary:hover{background:#b4ffeb;color:#081d18}
+.meta{margin-top:18px;gap:9px}
+svg.icon{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.stage{position:relative;isolation:isolate;width:100%;margin:0}
+.stage:before,.stage:after{content:"";position:absolute;z-index:-1;pointer-events:none}
+.stage:before{width:156%;height:35%;left:-24%;bottom:-11%;background:radial-gradient(ellipse,#020509 0 26%,#43648d77 47%,transparent 68%);filter:blur(7px)}
+.stage:after{left:-10%;right:-30%;bottom:16%;height:1px;background:linear-gradient(90deg,transparent,#a6ccfd8c,transparent);box-shadow:0 6px 25px #9dc3fc40}
+.stage img{display:block;width:100%;filter:drop-shadow(0 13px 10px #0007)}
+.strip{background:#101925;border-block:1px solid var(--line)}
+.strip .wrap{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:23px 0;flex-wrap:wrap}
+.strip a,.textlink{display:inline-flex;align-items:center;gap:8px;color:var(--mint);font-weight:550}
+.strip a:hover,.textlink:hover{text-decoration:underline;text-underline-offset:5px}
+.strip .flex{gap:22px;flex-wrap:wrap}
+.main{display:grid;grid-template-columns:45% 1fr;align-items:center;gap:6%;padding:84px 0}
+.preview{display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 42%,#234665,#111d2b 61%,#0d1622);padding:30px 12px 20px;border-radius:24px;border:1px solid var(--line)}
+.preview img{display:block;width:min(237px,100%);height:auto;box-shadow:0 22px 44px #0006;outline:1px solid #ffffff40;border:5px solid #080b11;border-radius:20px}
+.preview a{display:flex;flex-direction:column;align-items:center;gap:16px;font-size:13px;color:#c1cedf}
+h2{font-size:clamp(32px,3.3vw,46px);letter-spacing:-.045em;line-height:1.15;font-weight:600;margin:16px 0 22px}
+.guide p,li{color:var(--sub)}
+.guide p a,li a{text-decoration:underline;text-underline-offset:4px}
+ol{list-style:none;padding:0;counter-reset:step;margin:22px 0}
+li{position:relative;border-top:1px solid var(--line);padding:18px 0 18px 53px;font-size:15px}
+li:before{counter-increment:step;content:"0" counter(step);color:var(--mint);position:absolute;left:0;top:18px;font-weight:550;font-size:17px}
+li b{display:block;color:var(--ink);font-weight:600;font-size:18px;margin-bottom:4px}
+footer{border-top:1px solid var(--line);padding:28px 0 40px}
+footer p{max-width:790px}
+footer .flex{gap:20px}
+footer a{white-space:nowrap}
+dialog{background:#0d1622;color:white;border:1px solid var(--line);padding:12px;border-radius:18px;max-width:96vw}
+dialog::backdrop{background:#02060ad9}
+dialog img{max-width:84vw;display:block;margin:auto}
+dialog button{display:block;margin:0 0 10px auto;background:#233043;border:none;border-radius:10px;padding:5px 15px}
+@media(max-width:900px){.hero .wrap{min-height:auto;padding:55px 0}.links{gap:15px}.main{grid-template-columns:40% 1fr}.actions .btn{font-size:14px;padding:12px}.strip .flex{gap:15px}.links a:first-child{display:none}}
+@media(max-width:730px){.hero{background:radial-gradient(ellipse 100% 38% at 50% 77%,#254568,transparent),#0b1320}.hero .wrap,.main{grid-template-columns:1fr;gap:32px}.hero .wrap{padding:44px 0 30px}.stage{max-width:420px;justify-self:center}.links a{display:none}nav{min-height:68px;gap:8px}.brand{font-size:16px;gap:7px}.mark{width:27px}.main{padding:45px 0}.preview{padding:22px 12px}.strip .wrap{font-size:14px;gap:10px}.intro p{max-width:100%}.actions .btn{flex-grow:1}.switch button{padding:6px 10px}footer .flex{align-items:flex-start;flex-direction:column}h1{font-size:clamp(40px,11vw,65px)}.eyebrow{font-size:11px}}
+</style></head>
+<body>
+<header><nav class="wrap"><a class="brand" href="#top"><svg class="mark" viewBox="0 0 40 26" aria-hidden="true"><path d="M1 24 13 2h7L8 24zm12 0L25 2h7L20 24zm13 0 7-13 6 13z"/></svg>Audi Connect</a>
+<div class="links"><a href="#preview" data-en="Preview">Vorschau</a><a href="#install" data-en="Installation">Installation</a><a href="https://github.com/Arkadius-W/audi-connect-dashboard">GitHub ↗</a>
+<div class="switch" role="group" aria-label="Sprache / Language"><button lang="de" aria-label="Deutsch" aria-pressed="true" id="de">DE</button><button lang="en" aria-label="English" aria-pressed="false" id="en">EN</button></div></div></nav></header>
+<main id="top">
+<section class="hero"><div class="wrap">
+<div class="intro"><div class="eyebrow">Community Edition · v1.2</div>
+<h1>Audi Connect<span>Dashboard</span></h1>
+<p data-en="Bring range, charging and climate control together in Home Assistant. Choose your vehicle’s entities and generate a dashboard in your browser.">Reichweite, Laden und Klima in Home Assistant auf einen Blick. Wähle die Entitäten deines Fahrzeugs und erstelle dein Dashboard direkt im Browser.</p>
+<div class="actions"><a class="btn primary" id="launch" href="dashboard-generator.html"><span data-en="Open generator">Generator öffnen</span><svg class="icon" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<a class="btn" href="https://github.com/Arkadius-W/audi-connect-dashboard/archive/refs/heads/main.zip"><svg class="icon" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg><span data-en="Download ZIP">ZIP herunterladen</span></a></div>
+<div class="meta"><svg class="icon" viewBox="0 0 24 24"><path d="M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3"/></svg><span data-en="No sign-in. Your entries stay in your browser.">Ohne Anmeldung. Eingaben bleiben im Browser.</span></div></div>
+<figure class="stage"><img src="images/vehicle.webp" alt="KI-generiertes blaues SUV-Coupé" id="car"></figure>
+</div></section>
+<div class="strip"><div class="wrap"><strong data-en="Choose your generator language">Generator direkt starten</strong><div class="flex"><a href="dashboard-generator.html" lang="de">Deutsch ↗</a><a href="dashboard-generator-en.html" lang="en">English ↗</a></div></div></div>
+<section class="wrap main" id="preview">
+<div class="preview"><a id="zoom" href="images/dashboard.png"><img id="shot" src="images/dashboard.png" width="356" alt="Dashboard mit Beispieldaten"><span data-en="Sample data · Enlarge preview ⤢">Beispieldaten · Vorschau vergrößern ⤢</span></a></div>
+<div id="install" class="guide"><div class="eyebrow" data-en="Getting started">Installation</div><h2 data-en="Set up your dashboard">So richtest du dein Dashboard ein</h2>
+<p><span data-en="You’ll need Home Assistant, compatible vehicle entities and ">Du brauchst Home Assistant, passende Fahrzeugentitäten und </span><a href="https://github.com/custom-cards/button-card">custom:button-card 7.x</a>.</p>
+<ol><li><b data-en="Select your vehicle data">Fahrzeugdaten auswählen</b><span data-en="Enter the entity IDs for battery level and range. Add climate, location or service reminders if available.">Trage die Entitäts-IDs für Akkustand und Reichweite ein. Ergänze bei Bedarf Klima, Standort oder Inspektionshinweise.</span></li>
+<li><b data-en="Export the YAML">YAML exportieren</b><span data-en="Replace all sample IDs with your own. Download or copy the generated configuration.">Ersetze alle Beispiel-IDs durch deine eigenen. Lade die erzeugte Konfiguration herunter oder kopiere sie.</span></li>
+<li><b data-en="Open Home Assistant">In Home Assistant einfügen</b><span data-en="Create a new empty dashboard. Paste the entire YAML into the raw configuration editor and save.">Erstelle ein neues leeres Dashboard. Füge die gesamte YAML im Rohkonfigurationseditor ein und speichere sie.</span></li></ol>
+<a id="guide" class="textlink" href="https://github.com/Arkadius-W/audi-connect-dashboard/blob/main/docs/installation-de.md" data-en="Read the full installation guide ↗">Ausführliche Anleitung lesen ↗</a></div></section>
+</main><footer><div class="wrap flex"><p data-en="Independent, unofficial community project. Not affiliated with AUDI AG or Home Assistant. The AI-generated vehicle is fictional.">Unabhängiges, inoffizielles Community-Projekt. Keine Verbindung zur AUDI AG oder zu Home Assistant. Die KI-Grafik zeigt ein fiktives Fahrzeug.</p><a href="https://github.com/Arkadius-W/audi-connect-dashboard" data-en="Project on GitHub ↗">Projekt auf GitHub ↗</a></div></footer>
+<dialog id="viewer"><button type="button" data-en="Close ×">Schließen ×</button><img alt=""></dialog>
+<script>
+const find=id=>document.getElementById(id);
+const labels=document.querySelectorAll('[data-en]');
+labels.forEach(el=>el.dataset.de=el.textContent);
+function setLang(lang){
+ const english=lang==='en',suffix=english?'-en':'';
+ document.documentElement.lang=lang;
+ labels.forEach(el=>el.textContent=el.dataset[lang]);
+ for(const id of ['de','en'])find(id).setAttribute('aria-pressed',String(lang===id));
+ find('launch').href='dashboard-generator'+suffix+'.html';
+ find('guide').href='https://github.com/Arkadius-W/audi-connect-dashboard/blob/main/docs/installation-'+lang+'.md';
+ find('car').alt=english?'AI-generated blue SUV coupé':'KI-generiertes blaues SUV-Coupé';
+ const src='images/dashboard'+suffix+'.png';
+ find('zoom').href=src;
+ for(const im of [find('shot'),find('viewer').querySelector('img')]){
+ im.src=src; im.alt=english?'Dashboard with sample data':'Dashboard mit Beispieldaten';
+ }
+}
+for(const id of ['de','en'])find(id).onclick=()=>{setLang(id);const url=new URL(location.href);url.searchParams.set('lang',id);history.replaceState(null,'',url)};
+const requested=new URLSearchParams(location.search).get('lang');
+setLang(['de','en'].includes(requested)?requested:navigator.language.startsWith('de')?'de':'en');
+const viewer=find('viewer');
+find('zoom').onclick=e=>{if(viewer.showModal){e.preventDefault();viewer.showModal()}};
+viewer.querySelector('button').onclick=()=>viewer.close();
+viewer.onclick=e=>{if(e.target===viewer)viewer.close()};
+</script></body></html>
