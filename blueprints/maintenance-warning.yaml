@@ -1,0 +1,86 @@
+blueprint:
+  name: "Community EV · Inspektionswarnung / Service reminder"
+  description: >-
+    Eine dauerhafte Home-Assistant-Meldung erscheint, wenn mindestens ein Grenzwert erreicht wird.
+    Nur Reststrecke in km und Restzeit in Tagen verwenden. Keine Fahrzeugsteuerung.
+    Creates a persistent notification when either remaining distance (km) or days reaches its limit.
+  domain: automation
+  input:
+    distance:
+      name: "Reststrecke / Remaining distance (km)"
+      selector:
+        entity:
+          filter:
+            - domain: sensor
+    remaining:
+      name: "Restzeit / Remaining days (d)"
+      selector:
+        entity:
+          filter:
+            - domain: sensor
+    km_limit:
+      name: "Grenze / Distance threshold"
+      default: 1000
+      selector:
+        number:
+          min: 0
+          max: 100000
+          step: 1
+          unit_of_measurement: km
+          mode: box
+    day_limit:
+      name: "Grenze / Days threshold"
+      default: 14
+      selector:
+        number:
+          min: 0
+          max: 3650
+          step: 1
+          unit_of_measurement: d
+          mode: box
+mode: restart
+triggers:
+  - trigger: state
+    entity_id: !input distance
+    to: null
+  - trigger: state
+    entity_id: !input remaining
+    to: null
+  - trigger: homeassistant
+    event: start
+  - trigger: event
+    event_type: automation_reloaded
+variables:
+  distance_id: !input distance
+  days_id: !input remaining
+  max_km: !input km_limit
+  max_days: !input day_limit
+  km: >-
+    {{ states(distance_id) | float(none) if state_attr(distance_id, 'unit_of_measurement') == 'km' else none }}
+  days: >-
+    {{ states(days_id) | float(none) if state_attr(days_id, 'unit_of_measurement') in ['d', 'days', 'Tage'] else none }}
+  key: "{{ 'community_service_' ~ this.entity_id.split('.')[1] }}"
+actions:
+  - choose:
+      - conditions:
+          - condition: template
+            value_template: >-
+              {{ (km is not none and km <= max_km) or (days is not none and days <= max_days) }}
+        sequence:
+          - action: persistent_notification.create
+            data:
+              notification_id: "{{ key }}"
+              title: "{{ this.attributes.friendly_name | default('Inspektion / Service') }}"
+              message: >-
+                {{ 'Inspektion fällig / Service due' if (km is not none and km <= 0) or (days is not none and days <= 0)
+                   else 'Inspektion planen / Schedule service' }}
+                · {{ (km | round(1) | string) ~ ' km' if km is not none else '— km' }}
+                · {{ (days | round(1) | string) ~ ' d' if days is not none else '— d' }}
+      - conditions:
+          - condition: template
+            value_template: >-
+              {{ km is not none and days is not none and km > max_km and days > max_days }}
+        sequence:
+          - action: persistent_notification.dismiss
+            data:
+              notification_id: "{{ key }}"

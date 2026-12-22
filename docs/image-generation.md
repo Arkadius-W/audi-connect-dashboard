@@ -1,0 +1,7 @@
+# Community Edition v1.2 · Vehicle asset
+
+Generated from text using the built-in OpenAI image generation tool with transparency enabled. No reference image was supplied. The standard WebP is embedded in the generator and YAML. The model name in the demo is a configurable display label. The illustration depicts a fictional vehicle.
+
+## Prompt
+
+New original product asset for an electric vehicle dashboard. A single photorealistic metallic deep sapphire blue sporty SUV coupe, fictional independent design with absolutely no branding. Perfectly straight-on front elevation, centered symmetrical camera at hood height, telephoto lens, both mirrors and both tires fully visible. Premium studio rendering, rich medium dark metallic blue paint with luminous cool silver softbox highlights, dark tinted windshield, broad haunches, gently arched low roof, strong ground clearance, narrow sophisticated segmented white LED headlights, a smooth closed BLUE front fascia uninterrupted by badges, slim dark horizontal lower air intake with graphite sculpted side inlets. No central grille, no logos, no badges, no emblems, no rings, no registration plate, no text, no humans. Invent a distinctive new automobile design. Isolated clean cutout on actual transparent background, no floor, no shadow outside the car, no environment, no other objects. Landscape 4:3 canvas tightly framed with 5% padding. For use as a small icon, realistic detail with strong silhouette.
